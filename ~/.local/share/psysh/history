@@ -1,0 +1,12 @@
+User::all
+User::all()
+User::count
+User::count()
+User::find(1)
+User::find(1)->update(name: "TestAdmin")
+$user = User::find(1)
+@user
+$user
+$user->name = "JaneDoe"
+$user -> save()
+$user -> update(['name' => 'Jane Doe'])
