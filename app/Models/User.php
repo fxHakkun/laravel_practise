@@ -14,6 +14,10 @@ class User extends Authenticatable
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable, TwoFactorAuthenticatable;
 
+    //Define role constants
+    const ROLE_USER = 0;
+    const ROLE_ADMIN = 1;
+    const ROLE_SUPERADMIN = 2;
     /**
      * The attributes that are mass assignable.
      *
@@ -60,5 +64,26 @@ class User extends Authenticatable
             ->take(2)
             ->map(fn ($word) => Str::substr($word, 0, 1))
             ->implode('');
+    }
+
+    //Helper methods to check user roles
+    public function isAdmin()
+    {
+        return $this->role === self::ROLE_ADMIN || $this->role === self::ROLE_SUPERADMIN;
+    }
+
+    public function isSuperAdmin()
+    {
+        return $this->role === self::ROLE_SUPERADMIN;
+    }
+
+    public function getRoleName()
+    {
+        return match ($this->role) {
+            self::ROLE_USER => 'user',
+            self::ROLE_ADMIN => 'admin',
+            self::ROLE_SUPERADMIN => 'superadmin',
+            default => 'Unknown',
+        };
     }
 }
